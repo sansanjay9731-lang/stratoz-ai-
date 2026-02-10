@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Palette - Anker Cloud Identity */
+  --background: #F5F7FA;
+  /* Cloud White */
+  --foreground: #0B0F14;
+  /* Carbon Black */
+
+  --card: #FFFFFF;
+  --card-foreground: #0B0F14;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #0B0F14;
+
+  --primary: #3882F6;
+  /* Electric Blue */
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #F5F7FA;
+  --secondary-foreground: #0B0F14;
+
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+
+  --accent: #6D5EF5;
+  /* Nebula Violet */
+  --accent-foreground: #FFFFFF;
+
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #3882F6;
+
+  --radius: 0.5rem;
+
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-sans);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-heading), var(--font-sans), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: var(--font-heading), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-logo), var(--font-sans), sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  /* Tech Grid Pattern */
+  background-image: linear-gradient(#E5E7EB 1px, transparent 1px), linear-gradient(to right, #E5E7EB 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+h1 {
+  font-size: 3.5rem;
+  /* 56px */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 2.25rem;
+  /* 36px */
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.5rem;
+  /* 24px */
+  line-height: 1.3;
+}
+
+/* Infinite Scroll Animation */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+  /* Sped up slightly */
+}
+
+/* Neon text utility */
+.text-neon {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.animate-scroll-reverse {
+  animation: scroll-reverse 45s linear infinite;
+}
+
+.pause-on-hover:hover .animate-scroll,
+.pause-on-hover:hover .animate-scroll-reverse {
+  animation-play-state: paused;
+}
